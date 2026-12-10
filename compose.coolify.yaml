@@ -40,6 +40,7 @@ services:
       SANDBOX_PROVIDER: docker
       MCP_CONNECT_SECRET: ""
       AGENTOS_URL: ${AGENTOS_URL:-https://ops.tierone.co.za}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-https://ops-ui.tierone.co.za}
       OPENCODE_API_KEY: ${OPENCODE_API_KEY}
       OPENCODE_BASE_URL: ${OPENCODE_BASE_URL:-https://opencode.ai/zen/go/v1}
       DEFAULT_MODEL_ID: ${DEFAULT_MODEL_ID:-deepseek-v4.1-flash}

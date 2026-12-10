@@ -23,6 +23,8 @@ from db import get_postgres_db
 runtime_env = getenv("RUNTIME_ENV", "prd")
 agentos_url = getenv("AGENTOS_URL", "http://127.0.0.1:8000")
 agentos_root = Path(__file__).resolve().parent.parent
+# Browser origins allowed to call this API (comma-separated), e.g. the self-hosted agent-ui.
+cors_origins = [o.strip() for o in getenv("CORS_ALLOWED_ORIGINS", "").split(",") if o.strip()]
 db = get_postgres_db()
 
 agents: list[Any] = [
@@ -44,6 +46,7 @@ agent_os = AgentOS(
     queue=QueueConfig(durable=True, db=db),
     scheduler_base_url=agentos_url,
     config=str(agentos_root / "app" / "config.yaml"),
+    cors_allowed_origins=cors_origins or None,
     # Platform access
     user_isolation=True,
     mcp_auth=AgentOSAuth.from_env() if runtime_env != "dev" else None,
