@@ -1,6 +1,7 @@
 """Shared PostgreSQL storage and knowledge creation."""
 
 from functools import cache
+from os import getenv
 
 from agno.db.postgres import PostgresDb
 from agno.knowledge import Knowledge
@@ -29,7 +30,11 @@ def create_knowledge(name: str, table_name: str) -> Knowledge:
             db_url=db_url,
             table_name=table_name,
             search_type=SearchType.hybrid,
-            embedder=OpenAIEmbedder(id="text-embedding-3-small"),
+            embedder=OpenAIEmbedder(
+                id="text-embedding-3-small",
+                api_key=getenv("OPENCODE_API_KEY"),
+                base_url=getenv("OPENCODE_BASE_URL", "https://opencode.ai/zen/go/v1"),
+            ),
         ),
         contents_db=PostgresDb(
             id=f"{DB_ID}-{contents_table}",
